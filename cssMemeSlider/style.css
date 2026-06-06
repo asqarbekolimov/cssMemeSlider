@@ -27,6 +27,7 @@ body {
   justify-content: center;
   flex-direction: column;
   gap: 2rem;
+  margin-top: 5rem;
 }
 
 input[type="radio"] {
@@ -40,7 +41,7 @@ input[type="radio"] {
   overflow: hidden;
 }
 
-.img__wrapper {
+.images__wrapper {
   display: flex;
   width: 400%;
   height: 100%;
@@ -54,7 +55,7 @@ input[type="radio"] {
   border-radius: 10px;
 }
 
-.text__btns {
+.bottom__wrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -109,31 +110,43 @@ input[type="radio"] {
   border-color: var(--orange);
 }
 
-#slide1:checked ~ .slides__wrapper .img__wrapper {
+#slide1:checked ~ .slides__wrapper .images__wrapper {
   margin-left: 0%;
 }
-#slide2:checked ~ .slides__wrapper .img__wrapper {
+#slide2:checked ~ .slides__wrapper .images__wrapper {
   margin-left: -100%;
 }
-#slide3:checked ~ .slides__wrapper .img__wrapper {
+#slide3:checked ~ .slides__wrapper .images__wrapper {
   margin-left: -200%;
 }
-#slide4:checked ~ .slides__wrapper .img__wrapper {
+#slide4:checked ~ .slides__wrapper .images__wrapper {
   margin-left: -300%;
 }
 
-#slide1:checked ~ .text__btns .text-container h3:nth-child(1),
-#slide2:checked ~ .text__btns .text-container h3:nth-child(2),
-#slide3:checked ~ .text__btns .text-container h3:nth-child(3),
-#slide4:checked ~ .text__btns .text-container h3:nth-child(4) {
+#slide1:checked ~ .bottom__wrapper .text-container h3:nth-child(1),
+#slide2:checked ~ .bottom__wrapper .text-container h3:nth-child(2),
+#slide3:checked ~ .bottom__wrapper .text-container h3:nth-child(3),
+#slide4:checked ~ .bottom__wrapper .text-container h3:nth-child(4) {
   animation: fadeInSlide 0.5s ease-in-out forwards;
   pointer-events: auto;
 }
 
-#slide1:checked ~ .text__btns .dots-container label:nth-child(1),
-#slide2:checked ~ .text__btns .dots-container label:nth-child(2),
-#slide3:checked ~ .text__btns .dots-container label:nth-child(3),
-#slide4:checked ~ .text__btns .dots-container label:nth-child(4) {
+#slide1:checked ~ .bottom__wrapper .dots-container label:nth-child(1),
+#slide2:checked ~ .bottom__wrapper .dots-container label:nth-child(2),
+#slide3:checked ~ .bottom__wrapper .dots-container label:nth-child(3),
+#slide4:checked ~ .bottom__wrapper .dots-container label:nth-child(4) {
   background-color: var(--dark-brown);
   border-color: var(--dark-brown);
+}
+
+@media (max-width: 500px) {
+  .wrapper {
+    width: 90%;
+  }
+
+  .bottom__wrapper {
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: center;
+  }
 }
