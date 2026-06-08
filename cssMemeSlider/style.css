@@ -49,10 +49,11 @@ input[type="radio"] {
 }
 
 .slider-img {
-  width: 100%;
+  width: 25%;
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .bottom__wrapper {
@@ -92,22 +93,18 @@ input[type="radio"] {
 }
 
 .dots-container label {
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 1px solid var(--beige);
-  border-radius: 100%;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0.375rem;
   background-color: var(--beige);
+  background-clip: content-box;
+  border-radius: 50%;
   transition: all 0.2s ease-out;
   cursor: pointer;
 }
 
-.dots-container label:not(:last-child) {
-  margin-right: 0.75rem;
-}
-
 .dots-container label:hover {
   background-color: var(--orange);
-  border-color: var(--orange);
 }
 
 #slide1:checked ~ .slides__wrapper .images__wrapper {
@@ -136,7 +133,6 @@ input[type="radio"] {
 #slide3:checked ~ .bottom__wrapper .dots-container label:nth-child(3),
 #slide4:checked ~ .bottom__wrapper .dots-container label:nth-child(4) {
   background-color: var(--dark-brown);
-  border-color: var(--dark-brown);
 }
 
 @media (max-width: 1024px) {
